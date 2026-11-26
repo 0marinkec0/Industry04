@@ -1,5 +1,7 @@
 ﻿@page "/alarm-rule"
+@using BlazorWeb.Common.Exceptions
 @using BlazorWeb.Components
+@using BlazorWeb.Components.Helper
 @using BlazorWeb.Services
 @using Microsoft.AspNetCore.Authorization
 @using Shared.Enum
@@ -13,13 +15,13 @@
 <div>
     <h3>Create alarm rule</h3>
 <EditForm Model="@alarmRuleRequest" OnValidSubmit="@CreateRuleButton">
+        <CustomValidation @ref="CustomValidation" />
     <div class="row g-3">
 
         <div class="col-md-3">
             <label for="inputRuleName" class="form-label">Rule name</label>
-            <InputText @bind-Value="alarmRuleRequest.Name"
-                       class="form-control"
-                       id="inputRuleName" />
+            <InputText @bind-Value="alarmRuleRequest.Name" class="form-control" id="inputRuleName" />
+            <ValidationMessage For="@(() => alarmRuleRequest.Name)"/>
         </div>
 
         <div class="col-md-2">
@@ -29,6 +31,7 @@
                 <option value="@SensorType.Temperature">Temperature</option>
                 <option value="@SensorType.Humidity">Humidity</option>
             </InputSelect>
+                <ValidationMessage For="@(() => alarmRuleRequest.SensorType)" />
         </div>
 
         <div class="col-md-2">
@@ -41,12 +44,14 @@
                 <option value="@Operator.LessOrEqual">LessOrEqual</option>
                 <option value="@Operator.Equal">Equal</option>
             </InputSelect>
+                <ValidationMessage For="@(() => alarmRuleRequest.Operator)" />
         </div>
 
         <div class="col-md-2">
             <label for="thresholdValue" class="form-label">Threshold value</label>
             <InputNumber @bind-Value="alarmRuleRequest.Threshold" class="form-control" id="thresholdValue" step="0.1" />
-        </div>
+                <ValidationMessage For="@(() => alarmRuleRequest.Threshold)" />
+            </div>
 
             <div class="col-md-2 d-flex align-items-end justify-content-cente">
                 <SubmitButton @ref="submitButton">@(editRuleId.HasValue ? "Update" : "Create")</SubmitButton>
@@ -98,6 +103,7 @@
 
     private AlarmRuleRequest alarmRuleRequest = new();
     private SubmitButton? submitButton;
+    private CustomValidation? CustomValidation;
     private List<AlarmRuleResponse> alarmRuleResponse = new();
     private int? editRuleId = null;
 
@@ -110,26 +116,45 @@
     {
         try
         {
-            if (editRuleId.HasValue)
-            {
-                submitButton!.Disable();
-                await _apiService.Put<AlarmRuleRequest>($"alarm-rules/update/{editRuleId}", alarmRuleRequest);
-                await GetAllRules();
-                editRuleId = null;
-                submitButton!.Enable();
-            }
-            else
-            {
-                submitButton!.Disable();
-                await _apiService.Post<AlarmRuleRequest>("alarm-rules/create", alarmRuleRequest);
-                await GetAllRules();
-                submitButton!.Enable();
-            }
+            await (editRuleId.HasValue ? UpdateRule() : CreateRule());         
         }
         catch (ApplicationException ex)
         {
-            submitButton.Enable();
+            submitButton!.Enable();
         }      
+    }
+
+    private async Task UpdateRule()
+    {
+        try
+        {
+            submitButton!.Disable();
+            await _apiService.Put<AlarmRuleRequest>($"alarm-rules/update/{editRuleId}", alarmRuleRequest);
+            await GetAllRules();
+            editRuleId = null;
+            submitButton!.Enable();
+        }
+        catch (ValidationException ex)
+        {
+            submitButton!.Enable();
+            CustomValidation!.AddErrors(ex.ErrorsGrouped);
+        }
+    }
+
+    private async Task CreateRule()
+    {
+        try
+        {
+            submitButton!.Disable();
+            await _apiService.Post<AlarmRuleRequest>("alarm-rules/create", alarmRuleRequest);
+            await GetAllRules();
+            submitButton!.Enable();
+        }
+        catch(ValidationException ex)
+        {
+            submitButton!.Enable();
+            CustomValidation!.AddErrors(ex.ErrorsGrouped);   
+        }
     }
 
     private async Task GetAllRules()

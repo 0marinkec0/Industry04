@@ -16,6 +16,6 @@ public class GetAllActuatorApi : ICarterModule
                 return Results.Ok(response.Value);
 
             return Results.BadRequest(response);
-        });
+        }).RequireAuthorization();
     }
 }

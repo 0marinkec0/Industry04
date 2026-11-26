@@ -13,7 +13,7 @@ public class LoginWithRefreshTokenEndpoint : ICarterModule
         {
            var refreshToken = httpRequest.Cookies["refresh_token"];
 
-           var command = new LoginWithRefreshTokenCommand(refreshToken);
+           var command = new LoginWithRefreshTokenCommand(refreshToken!);
 
             var result = await mediator.Send(command);
 

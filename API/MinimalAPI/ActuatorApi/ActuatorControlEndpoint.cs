@@ -18,6 +18,6 @@ public class ActuatorControlEndpoint : ICarterModule
             }
 
             return Results.BadRequest(result.Error);
-        });
+        }).RequireAuthorization();
     }
 }

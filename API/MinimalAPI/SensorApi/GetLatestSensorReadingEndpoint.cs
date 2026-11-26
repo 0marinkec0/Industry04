@@ -10,7 +10,6 @@ public class GetLatestSensorReadingEndpoint : ICarterModule
     {
         app.MapGet("sensor/get-latest-sensor-readings", async (IMediator mediator) =>
         {
-
             var result = await mediator.Send(new GetLatestSensorReadingQuery());
 
             return Results.Ok(result);

@@ -22,7 +22,7 @@ public class MqttMessageHandler : IMqttMessageHandler
         ISensorReadingNotificationClient> hubContext,
         IActuatorService actuatorService)
     {
-        _sensorProcessor = sensorProcessor; ;
+        _sensorProcessor = sensorProcessor;
         _logger = logger;
         _iotContext = iotContext;
         _alarmService = alarmService;

@@ -16,6 +16,6 @@ public class ScheduleCreateEndpoint : ICarterModule
                 return Results.Ok();
 
             return Results.BadRequest();    
-        });
+        }).RequireAuthorization();
     }
 }

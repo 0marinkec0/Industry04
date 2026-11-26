@@ -1,4 +1,5 @@
-﻿using Carter;
+﻿using API.Extensions;
+using Carter;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Shared.Requests.Alarm;
@@ -18,7 +19,8 @@ public class AlarmRuleUpdateEndpoint : ICarterModule
             if(result.IsSuccess)
                 return Results.Ok();
 
-            return Results.BadRequest(result);
-        });
+            return FailureHandler.HandleFailure(result);
+
+        }).RequireAuthorization();
     }
 }

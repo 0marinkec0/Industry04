@@ -20,6 +20,6 @@ public class ActuatorModeChangeEndpoint : ICarterModule
                 return Results.Ok();
 
             return Results.BadRequest(result);
-        });
+        }).RequireAuthorization();
     }
 }

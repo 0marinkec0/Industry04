@@ -1,6 +1,5 @@
 ﻿using Application.Dto;
 using MediatR;
-using Shared.Respons;
 using Shared.ResultService;
 
 namespace Application.Features.Authentication.Login;

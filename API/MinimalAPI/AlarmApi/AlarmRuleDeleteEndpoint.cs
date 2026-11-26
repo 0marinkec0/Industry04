@@ -15,6 +15,6 @@ public class AlarmRuleDeleteEndpoint : ICarterModule
                 return Results.Ok();
 
             return Results.BadRequest();
-        });
+        }).RequireAuthorization();
     }
 }

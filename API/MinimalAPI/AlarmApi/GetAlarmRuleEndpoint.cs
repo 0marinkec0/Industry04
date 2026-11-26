@@ -15,6 +15,6 @@ public class GetAlarmRuleEndpoint : ICarterModule
                 return Results.Ok(result);
 
             return Results.BadRequest();
-        });
+        }).RequireAuthorization();
     }
 }

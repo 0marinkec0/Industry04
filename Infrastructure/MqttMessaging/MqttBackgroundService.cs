@@ -48,8 +48,7 @@ public class MqttBackgroundService : BackgroundService
 
         using var scope = _serviceScopeFactory.CreateScope();
 
-        var handler = scope.ServiceProvider
-            .GetRequiredService<IMqttMessageHandler>();
+        var handler = scope.ServiceProvider.GetRequiredService<IMqttMessageHandler>();
 
         await handler.HandleAsync(topic, payload);
     }

@@ -96,6 +96,7 @@
         catch (UnauthorizedException ex)
         {
             _navigationManager.NavigateTo("/login");
+            error = ex.Message;
         }
     }
 }

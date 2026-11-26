@@ -22,9 +22,9 @@ public class AlarmRuleUpdateCommandHandler : IRequestHandler<AlarmRuleUpdateComm
             return Result.Failure(AlarmRulesError.AlarmRuleNotFound);
 
         alarmRule.Name = request.Name;
-        alarmRule.Operator = request.Operator;
+        alarmRule.Operator = request.Operator!.Value;
         alarmRule.Threshold = request.Threshold;
-        alarmRule.SensorType = request.SensorType;
+        alarmRule.SensorType = request.SensorType!.Value;
 
         await _appDbContext.SaveChangesAsync();
         

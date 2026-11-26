@@ -19,6 +19,6 @@ public class ScheduleUpdateEnpoint : ICarterModule
                 return Results.Ok();
 
             return Results.BadRequest(result);
-        });
+        }).RequireAuthorization();
     }
 }
